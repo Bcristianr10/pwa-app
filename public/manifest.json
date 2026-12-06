@@ -1,0 +1,16 @@
+{
+    "name": "PWA Test App",
+    "short_name": "PWA Test",
+    "background_color": "#111827",
+    "display": "standalone",
+    "description": "Aplicaci\u00f3n PWA de prueba con Laravel.",
+    "theme_color": "#111827",
+    "start_url": "/",
+    "icons": [
+        {
+            "src": "logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
