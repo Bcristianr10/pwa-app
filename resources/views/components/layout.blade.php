@@ -15,5 +15,6 @@
         {{ $slot }}
     </main>
     @RegisterServiceWorkerScript
+    <style>.box-icon { bottom: 80px; }</style>
 </body>
 </html>
