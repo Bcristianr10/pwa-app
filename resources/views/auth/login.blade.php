@@ -30,4 +30,11 @@
             Entrar
         </button>
     </form>
+
+    <div id="passkey-login" class="mt-4" hidden>
+        <button type="button" class="w-full cursor-pointer rounded border border-gray-900 px-4 py-2 font-medium hover:bg-gray-100 disabled:cursor-wait disabled:opacity-40">
+            Entrar con Face ID / huella
+        </button>
+        <p role="alert" class="mt-2 text-sm text-red-600"></p>
+    </div>
 </x-layout>

@@ -1,5 +1,7 @@
 <?php
 
+use Laravel\Fortify\Features;
+
 return [
 
     /*
@@ -114,6 +116,7 @@ return [
 
     'limiters' => [
         'login' => 'login',
+        'passkeys' => 'passkeys',
     ],
 
     /*
@@ -140,6 +143,8 @@ return [
     |
     */
 
-    'features' => [],
+    'features' => [
+        Features::passkeys(['confirmPassword' => true]),
+    ],
 
 ];

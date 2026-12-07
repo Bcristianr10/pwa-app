@@ -120,6 +120,7 @@ function start() {
         status.className = `rounded-full px-3 py-1 font-medium ${online ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`;
         document.getElementById('pending-count').textContent = pending.length ? `Pendientes: ${pending.length}` : '';
         logoutForm.querySelector('button').disabled = !online;
+        document.querySelectorAll('[data-online-only]').forEach((element) => (element.disabled = !online));
 
         list.replaceChildren(
             ...pending.toReversed().map((item) => row(

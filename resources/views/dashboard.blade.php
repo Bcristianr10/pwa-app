@@ -11,6 +11,33 @@
             <h1 class="mb-2 text-xl font-semibold">Dashboard</h1>
             <p class="mb-6">Hola, {{ auth()->user()->name }}.</p>
 
+            <div id="passkeys" class="mb-6 border-t border-gray-200 pt-4" hidden>
+                <h2 class="mb-2 font-semibold">Face ID / huella</h2>
+
+                <ul class="mb-3 divide-y divide-gray-200 text-sm">
+                    @forelse ($passkeys as $passkey)
+                        <li class="flex items-center justify-between gap-3 py-2">
+                            <span class="min-w-0 break-words">{{ $passkey->name }} · {{ $passkey->created_at->format('d/m/Y') }}</span>
+                            <button type="button" data-remove="{{ route('passkey.destroy', $passkey) }}" data-online-only
+                                class="cursor-pointer underline disabled:cursor-not-allowed disabled:opacity-40">Quitar</button>
+                        </li>
+                    @empty
+                        <li class="py-2 text-gray-500">Ningún dispositivo registrado.</li>
+                    @endforelse
+                </ul>
+
+                <form class="space-y-2">
+                    <label for="current-password" class="block text-sm">Escribe tu contraseña para agregar o quitar un dispositivo</label>
+                    <input id="current-password" type="password" required autocomplete="current-password"
+                        class="w-full rounded border border-gray-300 px-3 py-2">
+                    <button type="submit" data-online-only
+                        class="w-full cursor-pointer rounded border border-gray-900 px-4 py-2 font-medium hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40">
+                        Activar en este dispositivo
+                    </button>
+                </form>
+                <p role="alert" class="mt-2 text-sm text-red-600"></p>
+            </div>
+
             <form id="logout-form" method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="w-full cursor-pointer rounded bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-40">
